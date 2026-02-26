@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Batalla Hoenn</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="battle-mode"> <div class="battle-container">
+    
+    <div class="battle-background"></div>
+
+    <div class="battle-field">
+      
+      <div class="player-trainer">
+        <img src="entrenador.png" alt="Entrenador" id="trainer-img">
+        <div class="trainer-name" id="trainer-name">ENTRENADOR HOENN</div>
+      </div>
+
+      <div class="player-team" id="player-team">
+        </div>
+
+      <div class="opponent-area">
+        <div class="opponent-placeholder" id="opponent-placeholder">
+          OPONENTE<br>(Generando rival...)
+        </div>
+      </div>
+
+    </div>
+
+    <div class="battle-controls">
+      <div class="battle-options">
+        <button class="battle-btn btn-fight" id="fight-btn">LUCHAR</button>
+        <button class="battle-btn btn-back" id="back-btn">VOLVER</button>
+      </div>
+      <div class="battle-status" id="battle-status">
+        Preparado para la batalla
+      </div>
+    </div>
+
+    <div class="no-team-message hidden" id="no-team-message">
+      <h2>¡No tienes un equipo confirmado!</h2>
+      <p>Regresa a la Pokédex para crear tu equipo de 6 Pokémon.</p>
+      <button class="no-team-btn" id="go-back-btn">Volver a Pokédex</button>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="scripts/battle.js"></script>
+</body>
+</html>

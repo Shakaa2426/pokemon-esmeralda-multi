@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lobby Multijugador</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="battle-mode">
+  <div class="battle-container" style="justify-content: center; align-items: center; display: flex;">
+    
+    <div class="control-panel" style="width: 450px; height: auto; text-align: center; background: #cfcfcf; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 10;">
+      <h2 style="margin-top: 0; color: #333;">📡 CENTRO DE CONEXIÓN</h2>
+      <p id="lobby-status" style="font-weight: bold; color: #1f4f99; font-size: 14px;">Conectado al servidor principal</p>
+      
+      <hr style="border: 1px solid #9bbc0f; margin: 15px 0;">
+
+      <div style="margin-bottom: 20px; display: flex; gap: 10px; justify-content: center;">
+        <input type="text" id="room-name" placeholder="Ej. Sala Épica" style="padding: 10px; border-radius: 10px; border: 2px solid #6b8e23; width: 60%; font-weight: bold; text-align: center;">
+        <button id="create-room-btn" class="battle-btn" style="background: #2ecc71; color: white;">CREAR</button>
+      </div>
+
+      <h3 style="color: #333; font-size: 14px; text-align: left;">Salas Disponibles:</h3>
+      <div id="rooms-list" style="background: white; border: 3px solid #6b8e23; border-radius: 10px; padding: 10px; min-height: 120px; max-height: 200px; overflow-y: auto; text-align: left;">
+        <p style="text-align:center; color: #888;">Buscando salas...</p>
+      </div>
+
+      <button onclick="window.location.href='index.html'" class="battle-btn" style="background: #e74c3c; color: white; margin-top: 20px; width: 100%;">VOLVER A LA POKÉDEX</button>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="scripts/lobby.js"></script>
+</body>
+</html>

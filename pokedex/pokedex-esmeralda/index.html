@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokédex Esmeralda</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <div class="gameboy-wrapper">
+
+    <!-- PANEL IZQUIERDO -->
+    <div class="side-panel">
+      <h2>Equipo</h2>
+      <div class="team-slot"></div>
+      <div class="team-slot"></div>
+      <div class="team-slot"></div>
+    </div>
+
+    <!-- CENTRO: GameBoy + Panel de control -->
+    <div class="center-column">
+      <!-- GAMEBOY CENTRAL -->
+      <div class="gameboy">
+        <div class="screen">
+
+          <h1>Pokédex Hoenn</h1>
+
+          <div id="team-counter">
+            Equipo: 0 / 6
+          </div>
+
+          <div class="trainer-final">
+            <img src="entrenador.png" alt="Entrenador">
+          </div>
+
+          <div class="list-container">
+            <div id="pokemon-list"></div>
+          </div>
+
+          <div id="pokemon-details" class="pokemon-details">
+            <p>Selecciona un Pokémon</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- NUEVO: PANEL DE CONTROL DEBAJO -->
+      <div class="control-panel">
+        <div class="control-buttons" id="initial-controls">
+          <button id="confirm-team-btn">Confirmar equipo</button>
+        </div>
+        
+        <div class="control-buttons hidden" id="mode-controls" style="display: none; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%;">
+          <button id="btn-vs-cpu" class="battle-btn" style="background: #e74c3c; color: white; flex: 1; padding: 10px 5px; font-size: 13px;" onclick="irAVsCpu()">VS CPU</button>
+          <button id="btn-vs-player" class="battle-btn" style="background: #3498db; color: white; flex: 1; padding: 10px 5px; font-size: 13px;" onclick="irAMulti()">MULTI</button>
+          <button id="btn-vs-local" class="battle-btn" style="background: #f39c12; color: white; flex: 1; padding: 10px 5px; font-size: 13px;" onclick="irAVsLocal()">VS LOCAL</button>
+        </div>
+        
+        <div id="team-message" class="team-message hidden">
+          Equipo confirmado
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="side-panel">
+      <h2>Equipo</h2>
+      <div class="team-slot"></div>
+      <div class="team-slot"></div>
+      <div class="team-slot"></div>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

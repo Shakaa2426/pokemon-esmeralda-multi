@@ -1,0 +1,651 @@
+/* =========================================
+   RESET GLOBAL
+========================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   1. ESTILOS DE LA POKÉDEX (GAMEBOY)
+   (Aplica para index.html)
+========================================= */
+body:not(.battle-mode) {
+  background-color: #1c1c1c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.gameboy-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.center-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-panel {
+  width: 320px;
+  height: 680px;
+  background-color: #cfcfcf;
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-panel h2 {
+  text-align: center;
+  font-size: 14px;
+  margin: 0;
+}
+
+.gameboy {
+  width: 320px;
+  height: 680px;
+  background-color: #cfcfcf;
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+}
+
+.screen {
+  background-color: #9bbc0f;
+  height: 100%;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.control-panel {
+  width: 320px;
+  height: 120px;
+  background-color: #cfcfcf;
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+h1 {
+  text-align: center;
+  font-size: 16px;
+  margin: 4px 0;
+  flex-shrink: 0;
+}
+
+#team-counter {
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.list-container {
+  max-height: 280px;
+  min-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+  border: 1px solid #6b8e23;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.pokemon-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-bottom: 1px solid #6b8e23;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+
+.pokemon-card img {
+  width: 44px;
+  height: 44px;
+}
+
+.pokemon-card:hover {
+  background-color: rgba(0,0,0,0.1);
+}
+
+.pokemon-card.selected {
+  background-color: #6b8e23;
+  color: white;
+  font-weight: bold;
+}
+
+.pokemon-details {
+  padding: 10px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  max-height: 320px;
+  min-height: 120px;
+  overflow-y: auto;
+  font-size: 12px;
+  flex: 1;
+  margin-top: 6px;
+  border: 1px solid #6b8e23;
+}
+
+.pokemon-details:has(p:only-child) {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-details ul, .pokemon-details li {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+}
+
+.pokemon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pokemon-header h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pokemon-image-large {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.move-item {
+  margin: 6px 0;
+  padding: 6px;
+  background-color: #9bbc0f;
+  border: 1px solid #6b8e23;
+  border-radius: 6px;
+}
+
+.move-name {
+  font-weight: bold;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.move-stats {
+  font-size: 10px;
+}
+
+.team-slot {
+  background-color: #ffffff;
+  border: 2px solid #6b8e23;
+  border-radius: 12px;
+  height: 180px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-slot img {
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+}
+
+.pokemon-name {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.remove-btn {
+  margin-top: 8px;
+  font-size: 11px;
+  padding: 6px 10px;
+  background-color: #6b8e23;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.remove-btn:hover { background-color: #556b2f; }
+
+#confirm-team-btn, #go-battle-btn {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  min-width: 140px;
+  transition: background-color 0.2s;
+}
+
+#confirm-team-btn { background-color: #6b8e23; }
+#confirm-team-btn:hover { background-color: #5a7a1f; }
+#confirm-team-btn:disabled { background-color: #999; cursor: not-allowed; }
+
+#confirm-team-btn.desconfirmar { background-color: #c0392b; }
+#confirm-team-btn.desconfirmar:hover { background-color: #a93226; }
+
+#go-battle-btn { background-color: #1f4f99; }
+#go-battle-btn:hover { background-color: #163b73; }
+
+.team-message {
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #ffffff;
+  border: 2px solid #6b8e23;
+  border-radius: 8px;
+  width: 90%;
+}
+
+.hidden { display: none; }
+
+body.team-confirmed .side-panel { border: 4px solid #d4af37; box-shadow: 0 0 12px rgba(212, 175, 55, 0.8); }
+body.team-confirmed .team-slot { background-color: #f5f5dc; border-color: #d4af37; }
+body.team-confirmed .pokemon-card { opacity: 0.5; pointer-events: none; }
+body.team-confirmed #confirm-team-btn { display: none; }
+body.team-confirmed .control-panel { border: 4px solid #d4af37; background-color: #f5f5dc; }
+body.team-confirmed .list-container, body.team-confirmed .pokemon-details { display: none; }
+body.team-confirmed #go-battle-btn { display: block; }
+body.team-confirmed .side-panel { justify-content: center; }
+body.team-confirmed .remove-btn { display: none; }
+body.team-confirmed .team-slot img { width: 100px; height: 100px; }
+body.team-confirmed .side-panel h2 { font-size: 16px; margin-bottom: 12px; }
+body.team-confirmed .gameboy::before {
+  content: "🏆 EQUIPO HOENN LISTO";
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  color: #000;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none;
+}
+body.team-confirmed .screen {
+  background: linear-gradient(180deg, #9bbc0f, #6b8e23);
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+body.team-confirmed .team-slot div:first-child {
+  background-color: #d4af37;
+  color: #000;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 24px;
+  margin-bottom: 6px;
+}
+.trainer-final { display: none; align-items: center; justify-content: center; margin-bottom: 10px; }
+.trainer-final img { width: 180px; image-rendering: pixelated; opacity: 0.95; }
+body.team-confirmed .trainer-final { display: flex; flex: 1; }
+body.team-confirmed h1, body.team-confirmed #team-counter { display: none; }
+body.team-confirmed .team-message {
+  background-color: #d4af37;
+  color: #000;
+  border-color: #6b8e23;
+  display: block;
+}
+
+/* =========================================
+   SISTEMA DE COLORES DE TIPOS (Global)
+========================================= */
+.type {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: white;
+  margin-right: 4px;
+  font-weight: bold;
+}
+.type.grass { background: #78c850; }
+.type.fire { background: #f08030; }
+.type.water { background: #6890f0; }
+.type.electric { background: #f8d030; color: #000; }
+.type.ice { background: #98d8d8; color: #000; }
+.type.psychic { background: #f85888; }
+.type.fairy { background: #ee99ac; color: #000; }
+.type.normal { background: #a8a878; color: #000; }
+.type.fighting { background: #c03028; }
+.type.poison { background: #a040a0; }
+.type.ground { background: #e0c068; color: #000; }
+.type.flying { background: #a890f0; }
+.type.bug { background: #a8b820; }
+.type.rock { background: #b8a038; }
+.type.ghost { background: #705898; }
+.type.dragon { background: #7038f8; }
+.type.dark { background: #705848; }
+.type.steel { background: #b8b8d0; color: #000; }
+
+
+/* =========================================
+   2. ESTILOS DE LA PANTALLA DE BATALLA
+   (Aplica solo en battle.html por la clase .battle-mode)
+========================================= */
+body.battle-mode {
+  background-color: #2a5c8b;
+  background-image: radial-gradient(circle at 20% 80%, #4a8cc7 0%, #2a5c8b 100%);
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: block; /* Sobrescribe el flex de la pokedex */
+}
+
+.battle-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.battle-field {
+  flex: 1;
+  display: flex;
+  /* justify-content: space-between;  <-- BORRA O COMENTA ESTA LÍNEA */
+  justify-content: flex-start;     /* <-- AGREGA ESTA: Alinea todo a la izquierda */
+  /* align-items: center;             <-- BORRA O COMENTA ESTA LÍNEA */
+  align-items: flex-start;         /* <-- AGREGA ESTA: Alinea todo arriba */
+  padding: 40px;                   /* <-- CAMBIA "0 40px" por "40px" para dar aire arriba y abajo */
+  position: relative;
+  gap: 40px;                       /* <-- AGREGA ESTA: Espacio entre entrenador y equipo */
+}
+
+.battle-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%234a8cc7"/><circle cx="30" cy="30" r="15" fill="%233a7caf" opacity="0.3"/><circle cx="70" cy="70" r="20" fill="%233a7caf" opacity="0.3"/></svg>');
+  background-size: 200px;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.player-trainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.player-trainer img {
+  width: 220px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.trainer-name {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background-color: rgba(0,0,0,0.5);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.player-team {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.battle-pokemon {
+  background: linear-gradient(135deg, #ffffff, #e0e0e0);
+  border: 3px solid #6b8e23;
+  border-radius: 15px;
+  padding: 8px;
+  width: 260px; /* Un poco más ancho para que quepan las stats */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.battle-pokemon:hover {
+  transform: translateY(-2px);
+}
+
+.battle-pokemon img {
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+}
+
+.pokemon-info {
+  flex: 1;
+}
+
+.battle-pokemon .pokemon-name {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #333;
+  text-align: left;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.pokemon-stats {
+  font-size: 11px;
+  color: #444;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 2px;
+}
+
+.pokemon-number {
+  background-color: #6b8e23;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.battle-controls {
+  background-color: #cfcfcf;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+.battle-options {
+  display: flex;
+  gap: 12px;
+}
+
+.battle-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-fight {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-fight:hover { background-color: #c0392b; }
+
+.btn-back {
+  background-color: #6b8e23;
+  color: white;
+}
+
+.btn-back:hover { background-color: #556b2f; }
+
+.battle-status {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+}
+
+.opponent-area {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  z-index: 2;
+}
+
+.opponent-placeholder {
+  width: 180px;
+  height: 180px;
+  background-color: rgba(255,255,255,0.1);
+  border: 3px dashed rgba(255,255,255,0.3);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+}
+
+.no-team-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 100;
+}
+
+.no-team-message h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.no-team-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  background-color: #6b8e23;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.no-team-btn:hover { background-color: #556b2f; }
+/* Corrección para que el hidden tenga prioridad */
+.no-team-message.hidden {
+  display: none;
+}
+/* Estilos extra para el equipo enemigo */
+.enemy-pokemon {
+  background: linear-gradient(135deg, #ffcccc, #e0a0a0); /* Un tono rojizo para los enemigos */
+  border-color: #c0392b;
+  width: 200px; /* Un poco más pequeños que los tuyos */
+  padding: 8px;
+}
+.enemy-pokemon .pokemon-number {
+  background-color: #c0392b;
+}
+/* Estilos para la Arena 1v1 */
+.hp-box {
+  background: #fdfdfd;
+  border: 4px solid #444;
+  border-radius: 10px 0 10px 0; /* Corte en las esquinas clásico de GBA */
+  padding: 10px 15px;
+  width: 250px;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+}
+
+.hp-bar-bg {
+  background: #444;
+  height: 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  border: 2px solid #fff;
+  outline: 2px solid #444;
+}
+
+.hp-bar-fill {
+  background: #2ecc71; /* Verde vida */
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease-out, background-color 0.5s; /* Animación suave al bajar vida */
+}
